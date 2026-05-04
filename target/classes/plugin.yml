@@ -1,0 +1,19 @@
+name: ChanSearcher
+version: '1.0'
+main: ru.florestdev.chanSearcher.ChanSearcher
+api-version: '1.21'
+prefix: ChanSearcher
+load: STARTUP
+authors: [ FlorestDev ]
+description: Private FlorestMC's plugin on chans' urls searching.
+commands:
+  chan:
+    permission: chansearhcer.use
+    aliases:
+      - 'ch'
+      - 'tyan'
+permissions:
+  chansearcher.use:
+    default: true
+
+folia-supported: true
