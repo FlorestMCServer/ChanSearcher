@@ -14,6 +14,7 @@ import org.bukkit.inventory.meta.MapMeta;
 import org.bukkit.map.MapView;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import javax.imageio.ImageIO;
@@ -89,10 +90,11 @@ public final class ChanSearcher extends JavaPlugin implements CommandExecutor {
     }
 
     public BufferedImage getChan(String category, String nsfw) throws IOException {
-        String apiUrl = String.format("https://api.waifu.pics/%s/%s", nsfw, category);
+        String nsfw1 = nsfw.equals("nsfw") ? "True" : "False";
+        String apiUrl = String.format("https://api.waifu.im/images?IncludedTags=%s&IsNsfw=%s", category, nsfw1);
         URL url = new URL(apiUrl);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-        conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+        conn.setRequestProperty("User-Agent", "ChanSearcher/1.0");
 
         if (conn.getResponseCode() != 200) return null;
 
@@ -101,7 +103,13 @@ public final class ChanSearcher extends JavaPlugin implements CommandExecutor {
             String line;
             while ((line = in.readLine()) != null) content.append(line);
             JSONObject json = new JSONObject(content.toString());
-            return ImageIO.read(new URL(json.getString("url")));
+            JSONArray items = json.getJSONArray("items");
+
+            if (items.length() == 0) return null;
+
+            String imageUrl = items.getJSONObject(0).getString("url");
+
+            return ImageIO.read(new URL(imageUrl));
         }
     }
 

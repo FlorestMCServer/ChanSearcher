@@ -1,5 +1,5 @@
 name: ChanSearcher
-version: '1.0'
+version: '2.0'
 main: ru.florestdev.chanSearcher.ChanSearcher
 api-version: '1.21'
 prefix: ChanSearcher
